@@ -1,0 +1,8 @@
+# Introduction to Java
+
+[Practice the interview questions](./Interview-Questions.md) or open a topic for the full explanation and diagrams.
+
+| Question | Detailed notes | Interview practice |
+| --- | --- | --- |
+| Q1 | [Why is Java platform-independent?](./Q1-Java-Platform-Independence.md) | [Model answer](./Interview-Questions.md#q1) |
+

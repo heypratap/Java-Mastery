@@ -5,4 +5,4 @@
 | Question | Detailed notes | Interview practice |
 | --- | --- | --- |
 | Q1 | [Why is Java platform-independent?](./Q1-Java-Platform-Independence.md) | [Model answer](./Interview-Questions.md#q1) |
-
+| Q2 | [Why is the JVM platform-dependent?](./Q2-JVM-Platform-Dependency.md) | [Model answer](./Interview-Questions.md#q2) |

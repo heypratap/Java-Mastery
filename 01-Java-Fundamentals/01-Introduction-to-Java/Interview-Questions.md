@@ -19,3 +19,18 @@ When I start the program, the JVM loads and verifies the class, initializes it a
 So the bytecode stays the same across machines, while each platform provides its own compatible runtime. That’s what Java means by **Write Once, Run Anywhere**.
 
 [Q1 notes and diagrams](./Q1-Java-Platform-Independence.md)
+
+## Q2
+
+Why is the JVM platform-dependent? Can a Windows x86-64 JVM run natively on Linux x86-64 or Windows ARM64?
+
+### Answer
+
+I wouldn’t expect the Windows x86-64 JVM to run natively on either machine. The reason is different in each case.
+
+On Linux x86-64, the CPU understands the instructions, but the Windows launcher expects a Windows executable loader and Windows libraries. On Windows ARM64, the operating system family stays the same, but the CPU cannot directly execute the x86-64 instructions in the JVM.
+
+The JVM specification is shared across platforms, and much of the source code can be shared too. For native execution, I’d install the appropriate JVM build on each machine and run the same compatible class file on both.
+
+[Q2 notes and diagram](./Q2-JVM-Platform-Dependency.md)
+

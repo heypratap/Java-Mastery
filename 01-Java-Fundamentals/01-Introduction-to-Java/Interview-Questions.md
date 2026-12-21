@@ -34,3 +34,17 @@ The JVM specification is shared across platforms, and much of the source code ca
 
 [Q2 notes and diagram](./Q2-JVM-Platform-Dependency.md)
 
+## Q3
+
+
+Why do modern JVMs often use both interpretation and compilation? Compare ahead-of-time native compilation, bytecode interpretation alone and interpretation with JIT compilation. Discuss portability, startup time, execution speed and runtime optimization.
+
+### Answer
+
+Java can run without a JIT. The reason many JVMs use both strategies is that they pay off at different times. An interpreter can start running bytecode immediately, while a JIT compiler spends time and memory generating native code for work that repeats often.
+
+Ahead-of-time compilation moves that cost to the build and can give fast startup, but the resulting executable targets a specific platform. Both bytecode approaches keep the same class file portable. Interpretation alone avoids JIT memory costs, but repeated instruction handling can slow down long loops.
+
+In our ten-million-iteration example, even though main runs once, the JVM can detect that the loop is hot. HotSpot can switch to compiled code during that same call and carry forward the current counter and sum. It saves the overhead of interpreting the same instructions repeatedly while preserving the calculation.
+
+[Q3 notes and experiment](./Q3-Compiler-vs-Interpreter.md)
